@@ -2,7 +2,9 @@
 
 A curated, searchable directory of simulation software for computational materials science and chemical engineering, covering four length scales: electronic structure, molecular dynamics, Monte Carlo & kinetics, and phase-field / mesoscale modeling.
 
-Live site: `https://<your-username>.github.io/<repo-name>/` (hosted on GitHub Pages).
+Live site: **<https://ktwyw.github.io/computational-materials-software/>** (hosted on GitHub Pages)
+
+Source: <https://github.com/ktwyw/computational-materials-software>
 
 ## What's in the repository
 
@@ -15,10 +17,12 @@ The page fetches `software_master.json` at load time, so any merged change to th
 
 ## Domains covered
 
-* **Electronic structure & quantum chemistry** – plane-wave DFT, localized Gaussian orbitals, all-electron LAPW, quantum Monte Carlo and many-body methods (VASP, Quantum ESPRESSO, ORCA, PySCF, CP2K, WIEN2k, …).
-* **Molecular dynamics & multiscale modeling** – ab initio, all-atom, coarse-grained and polarizable MD, machine-learned potentials and enhanced sampling (GROMACS, LAMMPS, OpenMM, DeePMD-kit, MACE, PLUMED, …).
-* **Monte Carlo & kinetics** – GCMC and Gibbs-ensemble codes, continuous fractional component MC, lattice and adaptive kinetic Monte Carlo (RASPA, GOMC, Cassandra, Zacros, kmcos, SPPARKS, …).
-* **Phase field & mesoscale** – multiphase-field solidification, precipitate coarsening and coupled mechanics (MOOSE, PRISMS-PF, MICRESS, OpenPhase, FiPy, …).
+The directory currently lists 88 packages. Counts below are per domain; a package that spans two domains is counted in each.
+
+* **Electronic structure & quantum chemistry** (42) – plane-wave DFT, localized Gaussian orbitals, all-electron LAPW, quantum Monte Carlo and many-body methods (VASP, Quantum ESPRESSO, ORCA, PySCF, CP2K, WIEN2k, …).
+* **Molecular dynamics & multiscale modeling** (41) – ab initio, all-atom, coarse-grained and polarizable MD, machine-learned potentials and enhanced sampling (GROMACS, LAMMPS, OpenMM, DeePMD-kit, MACE, PLUMED, …).
+* **Monte Carlo & kinetics** (13) – GCMC and Gibbs-ensemble codes, continuous fractional component MC, lattice and adaptive kinetic Monte Carlo (RASPA, GOMC, Cassandra, Zacros, kmcos, SPPARKS, …).
+* **Phase field & mesoscale** (7) – multiphase-field solidification, precipitate coarsening and coupled mechanics (MOOSE, PRISMS-PF, MICRESS, OpenPhase, FiPy, …).
 
 A package can belong to more than one domain (CP2K and Quantum ESPRESSO are listed under both electronic structure and molecular dynamics, for example); it appears in each tab but is stored once.
 
@@ -27,8 +31,8 @@ A package can belong to more than one domain (CP2K and Quantum ESPRESSO are list
 Browsers refuse to `fetch()` a local file when `index.html` is opened directly, so serve the folder over HTTP:
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/ktwyw/computational-materials-software.git
+cd computational-materials-software
 python3 -m http.server 8000
 ```
 
@@ -39,16 +43,16 @@ Then open <http://localhost:8000>.
 1. Push the repository to GitHub.
 2. Open **Settings → Pages**.
 3. Under **Build and deployment → Source** choose *Deploy from a branch*, pick `main` and `/ (root)`, then save.
-4. The site is live at `https://<your-username>.github.io/<repo-name>/` within a minute or two.
+4. The site is live at <https://ktwyw.github.io/computational-materials-software/> within a minute or two of each push.
 
 The "Contribute on GitHub" button in the header detects a `*.github.io` host and links to the repository automatically. If you host elsewhere, edit the `href` of `#contribute-link` in `index.html`.
 
 ## Adding or updating a package
 
-1. Fork the repository and open `software_master.json`.
+1. Fork [this repository](https://github.com/ktwyw/computational-materials-software/fork) and open `software_master.json`.
 2. Add a new object (or edit an existing one) following the schema below. Keep `id` unique, lowercase and hyphenated.
 3. Set `domains` to every pillar the package belongs to.
-4. Check that `website` and `repository` resolve, then open a pull request with a one-line summary.
+4. Check that `website` and `repository` resolve, then open a [pull request](https://github.com/ktwyw/computational-materials-software/pulls) with a one-line summary. Spotted a mistake but don't want to edit JSON? [Open an issue](https://github.com/ktwyw/computational-materials-software/issues) instead.
 
 ```json
 {
