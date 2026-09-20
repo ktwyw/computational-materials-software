@@ -1,0 +1,2402 @@
+[
+  {
+    "id": "quantum-espresso",
+    "name": "Quantum ESPRESSO",
+    "domains": [
+      "electronic_structure",
+      "molecular_dynamics"
+    ],
+    "website": "https://www.quantum-espresso.org",
+    "repository": "https://gitlab.com/QEF/q-e",
+    "license": "GPL-2.0",
+    "open_source": true,
+    "category": "Plane-wave DFT",
+    "primary_methods": [
+      "DFT",
+      "TD-DFT",
+      "DFPT (phonons)",
+      "GW/BSE",
+      "Car-Parrinello MD (CPMD)",
+      "Born-Oppenheimer MD (BOMD)"
+    ],
+    "basis_or_model": "Plane waves + pseudopotentials (NC, USPP, PAW)",
+    "system_type": "Periodic (3D, 2D, 1D)",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "AMD ROCm",
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran",
+    "description": "Integrated suite of open-source codes for plane-wave electronic-structure calculations and materials modeling at the nanoscale; cp.x provides Car-Parrinello dynamics."
+  },
+  {
+    "id": "vasp",
+    "name": "VASP",
+    "domains": [
+      "electronic_structure",
+      "molecular_dynamics"
+    ],
+    "website": "https://www.vasp.at",
+    "repository": null,
+    "license": "Proprietary (commercial / academic)",
+    "open_source": false,
+    "category": "Plane-wave DFT",
+    "primary_methods": [
+      "DFT",
+      "Hybrid functionals",
+      "GW",
+      "ACFDT-RPA",
+      "BSE",
+      "Born-Oppenheimer MD (BOMD)",
+      "On-the-fly ML force fields"
+    ],
+    "basis_or_model": "Plane waves + PAW",
+    "system_type": "Periodic (3D, 2D, 1D)",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA (OpenACC)",
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran",
+    "description": "Widely used plane-wave PAW code for solids, surfaces and liquids, including ab initio MD and machine-learned force fields trained on the fly."
+  },
+  {
+    "id": "abinit",
+    "name": "ABINIT",
+    "domains": [
+      "electronic_structure",
+      "molecular_dynamics"
+    ],
+    "website": "https://www.abinit.org",
+    "repository": "https://github.com/abinit/abinit",
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "Plane-wave DFT",
+    "primary_methods": [
+      "DFT",
+      "GW",
+      "BSE",
+      "DFPT (phonons, dielectric)",
+      "DFT+DMFT",
+      "Born-Oppenheimer MD (BOMD)"
+    ],
+    "basis_or_model": "Plane waves + PAW / norm-conserving pseudopotentials",
+    "system_type": "Periodic (3D, 2D, 1D)",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran",
+    "description": "Plane-wave DFT package with strong many-body (GW, BSE) and response-function (DFPT) capabilities, plus ionic dynamics."
+  },
+  {
+    "id": "castep",
+    "name": "CASTEP",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://www.castep.org",
+    "repository": null,
+    "license": "Academic (UK free) / commercial (BIOVIA)",
+    "open_source": false,
+    "category": "Plane-wave DFT",
+    "primary_methods": [
+      "DFT",
+      "Hybrid DFT",
+      "Phonons",
+      "NMR chemical shifts",
+      "Core-level spectroscopy"
+    ],
+    "basis_or_model": "Plane waves + pseudopotentials (USPP, NC, OTFG)",
+    "system_type": "Periodic (3D, 2D, 1D)",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA GPU (OpenACC)",
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran",
+    "description": "UK plane-wave DFT code with mature spectroscopy support (NMR, EELS, phonons), also distributed commercially within Materials Studio."
+  },
+  {
+    "id": "cp2k",
+    "name": "CP2K",
+    "domains": [
+      "electronic_structure",
+      "molecular_dynamics"
+    ],
+    "website": "https://www.cp2k.org",
+    "repository": "https://github.com/cp2k/cp2k",
+    "license": "GPL-2.0",
+    "open_source": true,
+    "category": "Mixed Gaussian / plane-wave DFT",
+    "primary_methods": [
+      "DFT",
+      "Hybrid DFT",
+      "MP2",
+      "RPA",
+      "QM/MM",
+      "Ab initio MD (AIMD)",
+      "Second-generation Car-Parrinello"
+    ],
+    "basis_or_model": "Gaussian and plane waves (GPW / GAPW)",
+    "system_type": "Periodic and molecular",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "AMD ROCm",
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran",
+    "description": "Quantum chemistry and solid-state package built around the Gaussian-and-plane-waves scheme; a workhorse for large-scale ab initio MD of condensed phases."
+  },
+  {
+    "id": "gpaw",
+    "name": "GPAW",
+    "domains": [
+      "electronic_structure",
+      "molecular_dynamics"
+    ],
+    "website": "https://gpaw.readthedocs.io",
+    "repository": "https://gitlab.com/gpaw/gpaw",
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "Real-space / PAW DFT",
+    "primary_methods": [
+      "DFT",
+      "TD-DFT",
+      "GW",
+      "BSE",
+      "Linear response",
+      "Ab initio MD (via ASE)",
+      "Ehrenfest dynamics"
+    ],
+    "basis_or_model": "Real-space grids, plane waves, or LCAO with PAW",
+    "system_type": "Periodic and molecular",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "MPI"
+    ],
+    "primary_language": "Python / C",
+    "description": "Python-centric PAW code that runs on real-space grids, plane waves or atomic orbitals, tightly integrated with ASE."
+  },
+  {
+    "id": "siesta",
+    "name": "SIESTA",
+    "domains": [
+      "electronic_structure",
+      "molecular_dynamics"
+    ],
+    "website": "https://siesta-project.org",
+    "repository": "https://gitlab.com/siesta-project/siesta",
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "Numerical atomic orbitals",
+    "primary_methods": [
+      "DFT",
+      "Order-N DFT",
+      "TranSIESTA (NEGF transport)",
+      "Ab initio MD (AIMD)"
+    ],
+    "basis_or_model": "Numerical atomic orbitals (NAO)",
+    "system_type": "Periodic and clusters",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "MPI"
+    ],
+    "primary_language": "Fortran",
+    "description": "Linear-scaling DFT with strictly localized numerical orbitals, efficient for large systems and quantum transport through TranSIESTA."
+  },
+  {
+    "id": "openmx",
+    "name": "OpenMX",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "http://www.openmx-square.org",
+    "repository": null,
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "Numerical atomic orbitals",
+    "primary_methods": [
+      "DFT",
+      "Order-N DFT",
+      "NEGF transport",
+      "Non-collinear magnetism"
+    ],
+    "basis_or_model": "Pseudo-atomic orbitals (LCPAO)",
+    "system_type": "Periodic and clusters",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "C",
+    "description": "Nanoscale material simulations with pseudo-atomic orbitals, including O(N) methods and non-equilibrium Green's function transport."
+  },
+  {
+    "id": "fhi-aims",
+    "name": "FHI-aims",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://fhi-aims.org",
+    "repository": null,
+    "license": "Academic license (source available to licensees)",
+    "open_source": false,
+    "category": "Numeric atom-centered orbitals",
+    "primary_methods": [
+      "DFT",
+      "All-electron relativistic",
+      "GW",
+      "RPA",
+      "MP2",
+      "Periodic hybrid functionals"
+    ],
+    "basis_or_model": "Numeric atom-centered orbitals (NAO)",
+    "system_type": "Periodic and molecular",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "MPI"
+    ],
+    "primary_language": "Fortran",
+    "description": "All-electron, full-potential code using numeric atom-centered orbitals that scales from molecules to large periodic systems."
+  },
+  {
+    "id": "wien2k",
+    "name": "WIEN2k",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "http://www.wien2k.at",
+    "repository": null,
+    "license": "Proprietary (commercial / academic)",
+    "open_source": false,
+    "category": "All-electron LAPW",
+    "primary_methods": [
+      "DFT",
+      "DFT+U",
+      "Spin-orbit coupling",
+      "Optical properties",
+      "Core-level spectra"
+    ],
+    "basis_or_model": "Full-potential LAPW + local orbitals",
+    "system_type": "Periodic crystalline solids",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran / C",
+    "description": "All-electron FP-LAPW code regarded as a reference for the accuracy of DFT calculations in solids."
+  },
+  {
+    "id": "elk",
+    "name": "Elk",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://elk.sourceforge.io",
+    "repository": "https://sourceforge.net/projects/elk/",
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "All-electron LAPW",
+    "primary_methods": [
+      "DFT",
+      "Spin-orbit coupling",
+      "Non-collinear magnetism",
+      "TD-DFT",
+      "DFT+U"
+    ],
+    "basis_or_model": "Full-potential LAPW / APW+lo",
+    "system_type": "Periodic crystalline solids",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran",
+    "description": "All-electron full-potential LAPW code designed for simplicity and correctness, popular for magnetism and benchmarking."
+  },
+  {
+    "id": "fleur",
+    "name": "FLEUR",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://www.flapw.de",
+    "repository": "https://iffgit.fz-juelich.de/fleur/fleur",
+    "license": "MIT",
+    "open_source": true,
+    "category": "All-electron LAPW",
+    "primary_methods": [
+      "DFT",
+      "Non-collinear magnetism",
+      "Spin-orbit coupling",
+      "DFT+U",
+      "Hybrid functionals"
+    ],
+    "basis_or_model": "Full-potential LAPW (FLAPW)",
+    "system_type": "Periodic (1D, 2D, 3D solids and films)",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran",
+    "description": "FLAPW code family from Forschungszentrum Jülich for ground-state and magnetic properties of solids, surfaces and films."
+  },
+  {
+    "id": "exciting",
+    "name": "exciting",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://exciting-code.org",
+    "repository": "https://github.com/exciting/exciting",
+    "license": "GPL-2.0",
+    "open_source": true,
+    "category": "All-electron LAPW",
+    "primary_methods": [
+      "DFT",
+      "TD-DFT",
+      "GW",
+      "BSE (excitons)",
+      "Core-level spectroscopy"
+    ],
+    "basis_or_model": "All-electron full-potential LAPW + lo",
+    "system_type": "Periodic crystalline solids",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran",
+    "description": "All-electron FP-LAPW package with a strong focus on excited states and optical spectroscopy via GW and BSE."
+  },
+  {
+    "id": "pyscf",
+    "name": "PySCF",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://pyscf.org",
+    "repository": "https://github.com/pyscf/pyscf",
+    "license": "Apache-2.0",
+    "open_source": true,
+    "category": "Gaussian-orbital quantum chemistry",
+    "primary_methods": [
+      "DFT",
+      "HF",
+      "Coupled cluster",
+      "DMRG",
+      "CASSCF",
+      "GW",
+      "Periodic boundary conditions"
+    ],
+    "basis_or_model": "Gaussian-type orbitals (GTO)",
+    "system_type": "Molecular and periodic",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA (GPU4PySCF)",
+      "OpenMP"
+    ],
+    "primary_language": "Python / C",
+    "description": "Python-first electronic structure library covering molecular and periodic systems, designed for method development and scripting."
+  },
+  {
+    "id": "psi4",
+    "name": "Psi4",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://psicode.org",
+    "repository": "https://github.com/psi4/psi4",
+    "license": "LGPL-3.0",
+    "open_source": true,
+    "category": "Gaussian-orbital quantum chemistry",
+    "primary_methods": [
+      "DFT",
+      "HF",
+      "Coupled cluster",
+      "SAPT",
+      "CI",
+      "MP2"
+    ],
+    "basis_or_model": "Gaussian-type orbitals (GTO)",
+    "system_type": "Molecular",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "OpenMP",
+      "MPI"
+    ],
+    "primary_language": "C++ / Python",
+    "description": "Open-source ab initio quantum chemistry suite with a Python API, well known for SAPT intermolecular interaction analysis."
+  },
+  {
+    "id": "orca",
+    "name": "ORCA",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://www.faccts.de/orca/",
+    "repository": null,
+    "license": "Proprietary (free for academic use)",
+    "open_source": false,
+    "category": "Gaussian-orbital quantum chemistry",
+    "primary_methods": [
+      "DFT",
+      "HF",
+      "DLPNO-CCSD(T)",
+      "CASSCF / NEVPT2",
+      "TD-DFT"
+    ],
+    "basis_or_model": "Gaussian-type orbitals (GTO)",
+    "system_type": "Molecular",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "OpenMP",
+      "MPI"
+    ],
+    "primary_language": "C++",
+    "description": "General-purpose quantum chemistry package with efficient local correlation methods and broad spectroscopy support."
+  },
+  {
+    "id": "gaussian",
+    "name": "Gaussian",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://gaussian.com",
+    "repository": null,
+    "license": "Proprietary (commercial)",
+    "open_source": false,
+    "category": "Gaussian-orbital quantum chemistry",
+    "primary_methods": [
+      "DFT",
+      "HF",
+      "MP2 / MP4",
+      "CCSD(T)",
+      "CASSCF",
+      "TD-DFT",
+      "ONIOM"
+    ],
+    "basis_or_model": "Gaussian-type orbitals (GTO)",
+    "system_type": "Molecular and periodic (1D/2D/3D)",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran",
+    "description": "Long-established general-purpose computational chemistry program covering most standard electronic structure methods."
+  },
+  {
+    "id": "q-chem",
+    "name": "Q-Chem",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://www.q-chem.com",
+    "repository": null,
+    "license": "Proprietary (commercial)",
+    "open_source": false,
+    "category": "Gaussian-orbital quantum chemistry",
+    "primary_methods": [
+      "DFT",
+      "HF",
+      "Coupled cluster",
+      "EOM-CC",
+      "ADC",
+      "TD-DFT",
+      "Excited states"
+    ],
+    "basis_or_model": "Gaussian-type orbitals (GTO)",
+    "system_type": "Molecular",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA (BrianQC)",
+      "OpenMP"
+    ],
+    "primary_language": "C++ / Fortran",
+    "description": "Comprehensive quantum chemistry package with particular strength in excited-state methods and density functionals."
+  },
+  {
+    "id": "nwchem",
+    "name": "NWChem",
+    "domains": [
+      "electronic_structure",
+      "molecular_dynamics"
+    ],
+    "website": "https://nwchemgit.github.io",
+    "repository": "https://github.com/nwchemgit/nwchem",
+    "license": "ECL-2.0",
+    "open_source": true,
+    "category": "Gaussian-orbital and plane-wave",
+    "primary_methods": [
+      "DFT",
+      "HF",
+      "Coupled cluster",
+      "MP2",
+      "Ab initio MD (AIMD)",
+      "Classical MD",
+      "QM/MM"
+    ],
+    "basis_or_model": "Gaussian orbitals and plane waves",
+    "system_type": "Molecular and periodic",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "MPI (Global Arrays)"
+    ],
+    "primary_language": "Fortran / C",
+    "description": "High-performance computational chemistry package from PNNL spanning Gaussian and plane-wave methods plus a classical MD module."
+  },
+  {
+    "id": "gamess",
+    "name": "GAMESS (US)",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://www.msg.chem.iastate.edu/gamess/",
+    "repository": null,
+    "license": "Free with registration",
+    "open_source": false,
+    "category": "Gaussian-orbital quantum chemistry",
+    "primary_methods": [
+      "DFT",
+      "HF",
+      "MCSCF",
+      "CI",
+      "Coupled cluster",
+      "Fragment molecular orbital (FMO)"
+    ],
+    "basis_or_model": "Gaussian-type orbitals (GTO)",
+    "system_type": "Molecular",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA (LibCChem)",
+      "MPI"
+    ],
+    "primary_language": "Fortran",
+    "description": "General ab initio quantum chemistry package, free after registration, with the fragment molecular orbital method for large systems."
+  },
+  {
+    "id": "molpro",
+    "name": "Molpro",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://www.molpro.net",
+    "repository": null,
+    "license": "Proprietary (commercial)",
+    "open_source": false,
+    "category": "Gaussian-orbital quantum chemistry",
+    "primary_methods": [
+      "CASSCF / CASPT2",
+      "MRCI",
+      "Explicitly correlated F12",
+      "Coupled cluster",
+      "DFT"
+    ],
+    "basis_or_model": "Gaussian-type orbitals (GTO)",
+    "system_type": "Molecular",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran / C++",
+    "description": "System of ab initio programs aimed at high-accuracy correlated calculations on small and medium-sized molecules."
+  },
+  {
+    "id": "cfour",
+    "name": "CFOUR",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://cfour.uni-mainz.de/",
+    "repository": null,
+    "license": "Free for non-commercial use",
+    "open_source": false,
+    "category": "Gaussian-orbital quantum chemistry",
+    "primary_methods": [
+      "Coupled cluster (to CCSDTQ)",
+      "EOM-CC",
+      "Many-body perturbation theory",
+      "Analytic derivatives"
+    ],
+    "basis_or_model": "Gaussian-type orbitals (GTO)",
+    "system_type": "Molecular, high-precision gas phase",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran / C",
+    "description": "Program suite specializing in high-level coupled-cluster methods with analytic derivatives for spectroscopy and thermochemistry."
+  },
+  {
+    "id": "turbomole",
+    "name": "TURBOMOLE",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://www.turbomole.org",
+    "repository": null,
+    "license": "Proprietary (commercial)",
+    "open_source": false,
+    "category": "Gaussian-orbital quantum chemistry",
+    "primary_methods": [
+      "RI-DFT",
+      "TD-DFT",
+      "CC2",
+      "ADC(2)",
+      "MP2",
+      "COSMO solvation"
+    ],
+    "basis_or_model": "Gaussian-type orbitals (GTO)",
+    "system_type": "Molecular and periodic",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "OpenMP",
+      "MPI"
+    ],
+    "primary_language": "Fortran / C",
+    "description": "Fast quantum chemistry package built on resolution-of-identity techniques, strong for large-molecule DFT and RI-MP2/CC2."
+  },
+  {
+    "id": "dalton",
+    "name": "Dalton",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://daltonprogram.org",
+    "repository": "https://gitlab.com/dalton/dalton",
+    "license": "LGPL-2.1",
+    "open_source": true,
+    "category": "Gaussian-orbital quantum chemistry",
+    "primary_methods": [
+      "HF",
+      "MCSCF",
+      "DFT",
+      "Coupled cluster",
+      "Linear and non-linear response"
+    ],
+    "basis_or_model": "Gaussian-type orbitals (GTO)",
+    "system_type": "Molecular",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI"
+    ],
+    "primary_language": "Fortran / C",
+    "description": "Molecular electronic structure program known for response-theory calculations of molecular properties and spectra."
+  },
+  {
+    "id": "dirac",
+    "name": "DIRAC",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "http://diracprogram.org",
+    "repository": "https://gitlab.com/dirac/dirac",
+    "license": "LGPL-2.1",
+    "open_source": true,
+    "category": "Relativistic quantum chemistry",
+    "primary_methods": [
+      "4-component Dirac-Hartree-Fock",
+      "Relativistic DFT",
+      "Relativistic coupled cluster",
+      "2-component methods"
+    ],
+    "basis_or_model": "Relativistic Gaussian orbitals",
+    "system_type": "Molecular (heavy elements)",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI"
+    ],
+    "primary_language": "Fortran / C / Python",
+    "description": "Program for relativistic molecular electronic structure, the reference for four-component calculations on heavy-element chemistry."
+  },
+  {
+    "id": "bagel",
+    "name": "BAGEL",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://nubakery.org",
+    "repository": "https://github.com/nubakery/bagel",
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "Multireference quantum chemistry",
+    "primary_methods": [
+      "CASPT2",
+      "Relativistic DMRG-CASSCF",
+      "Multireference methods",
+      "Analytic nuclear gradients"
+    ],
+    "basis_or_model": "Gaussian-type orbitals (GTO)",
+    "system_type": "Molecular",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "C++",
+    "description": "Brilliantly Advanced General Electronic-structure Library: parallel multireference methods with analytic gradients, including relativistic variants."
+  },
+  {
+    "id": "terachem",
+    "name": "TeraChem",
+    "domains": [
+      "electronic_structure",
+      "molecular_dynamics"
+    ],
+    "website": "https://www.petachem.com",
+    "repository": null,
+    "license": "Proprietary (commercial)",
+    "open_source": false,
+    "category": "GPU quantum chemistry",
+    "primary_methods": [
+      "DFT",
+      "HF",
+      "CASSCF",
+      "CASCI",
+      "Ab initio MD (AIMD)",
+      "Nonadiabatic dynamics",
+      "QM/MM"
+    ],
+    "basis_or_model": "Gaussian-type orbitals (GTO)",
+    "system_type": "Molecular, biological, QM/MM",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA (native)"
+    ],
+    "primary_language": "CUDA / C++",
+    "description": "General-purpose quantum chemistry written from the ground up for GPUs, enabling ab initio MD on large molecules."
+  },
+  {
+    "id": "xtb",
+    "name": "xtb",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://xtb-docs.readthedocs.io",
+    "repository": "https://github.com/grimme-lab/xtb",
+    "license": "LGPL-3.0",
+    "open_source": true,
+    "category": "Semiempirical tight binding",
+    "primary_methods": [
+      "GFN-xTB (GFN1, GFN2)",
+      "GFN-FF",
+      "Conformer search",
+      "Thermochemistry"
+    ],
+    "basis_or_model": "Minimal valence basis / tight-binding",
+    "system_type": "Molecular and periodic",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "OpenMP"
+    ],
+    "primary_language": "Fortran / C",
+    "description": "Extended tight-binding program from the Grimme group for fast geometry, frequency and conformer calculations on large molecules."
+  },
+  {
+    "id": "dftbplus",
+    "name": "DFTB+",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://dftbplus.org",
+    "repository": "https://github.com/dftbplus/dftbplus",
+    "license": "LGPL-3.0",
+    "open_source": true,
+    "category": "Semiempirical tight binding",
+    "primary_methods": [
+      "DFTB",
+      "Self-consistent charge DFTB",
+      "TD-DFTB",
+      "NEGF transport"
+    ],
+    "basis_or_model": "Slater-Koster tight-binding parameters",
+    "system_type": "Molecules, clusters and solids",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA (MAGMA)",
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran",
+    "description": "Fast and versatile density-functional tight-binding code for large systems, with transport and excited-state extensions."
+  },
+  {
+    "id": "bigdft",
+    "name": "BigDFT",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://bigdft.org",
+    "repository": "https://gitlab.com/l_sim/bigdft-suite",
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "Wavelet DFT",
+    "primary_methods": [
+      "DFT",
+      "Linear-scaling DFT",
+      "TD-DFT",
+      "Fragment approaches"
+    ],
+    "basis_or_model": "Daubechies wavelets",
+    "system_type": "Periodic and isolated",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran / Python",
+    "description": "Massively parallel DFT code using Daubechies wavelets, offering systematic convergence and linear scaling for large systems."
+  },
+  {
+    "id": "mrchem",
+    "name": "MRChem",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://mrchem.readthedocs.io",
+    "repository": "https://github.com/MRChemSoft/mrchem",
+    "license": "LGPL-3.0",
+    "open_source": true,
+    "category": "Multiwavelet DFT",
+    "primary_methods": [
+      "DFT",
+      "Hartree-Fock",
+      "Basis-set-limit calculations",
+      "Molecular properties"
+    ],
+    "basis_or_model": "Adaptive multiresolution multiwavelets",
+    "system_type": "Molecular",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "C++ / Python",
+    "description": "Real-space quantum chemistry with multiresolution analysis, giving results at the complete-basis-set limit to controllable precision."
+  },
+  {
+    "id": "octopus",
+    "name": "Octopus",
+    "domains": [
+      "electronic_structure",
+      "molecular_dynamics"
+    ],
+    "website": "https://octopus-code.org",
+    "repository": "https://gitlab.com/octopus-code/octopus",
+    "license": "GPL-2.0",
+    "open_source": true,
+    "category": "Real-space TD-DFT",
+    "primary_methods": [
+      "TD-DFT",
+      "Real-time propagation",
+      "Strong-field dynamics",
+      "Ehrenfest MD"
+    ],
+    "basis_or_model": "Real-space uniform grids",
+    "system_type": "Finite and periodic",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "OpenCL",
+      "MPI"
+    ],
+    "primary_language": "Fortran / C",
+    "description": "Real-space code dedicated to time-dependent DFT and coupled electron-ion dynamics under external fields."
+  },
+  {
+    "id": "jdftx",
+    "name": "JDFTx",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://jdftx.org",
+    "repository": "https://github.com/shankar1729/jdftx",
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "Plane-wave DFT",
+    "primary_methods": [
+      "DFT",
+      "Joint density-functional theory",
+      "Implicit solvation",
+      "Grand-canonical (constant potential) DFT"
+    ],
+    "basis_or_model": "Plane waves + pseudopotentials",
+    "system_type": "Periodic and solvated interfaces",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "MPI"
+    ],
+    "primary_language": "C++",
+    "description": "Plane-wave DFT code designed for electrochemical interfaces, with implicit solvation and fixed-potential calculations built in."
+  },
+  {
+    "id": "qbox",
+    "name": "Qbox",
+    "domains": [
+      "electronic_structure",
+      "molecular_dynamics"
+    ],
+    "website": "http://qboxcode.org",
+    "repository": "https://github.com/qboxcode/qbox-public",
+    "license": "GPL-2.0",
+    "open_source": true,
+    "category": "Plane-wave DFT",
+    "primary_methods": [
+      "First-principles MD",
+      "DFT",
+      "Born-Oppenheimer MD (BOMD)",
+      "Hybrid functionals"
+    ],
+    "basis_or_model": "Plane waves + norm-conserving pseudopotentials",
+    "system_type": "Periodic and large finite systems",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "MPI"
+    ],
+    "primary_language": "C++",
+    "description": "Scalable C++ implementation of first-principles molecular dynamics targeting large supercomputers."
+  },
+  {
+    "id": "cpmd",
+    "name": "CPMD",
+    "domains": [
+      "molecular_dynamics",
+      "electronic_structure"
+    ],
+    "website": "https://www.cpmd.org",
+    "repository": "https://github.com/CPMD-code/CPMD",
+    "license": "MIT",
+    "open_source": true,
+    "category": "Plane-wave ab initio MD",
+    "primary_methods": [
+      "Car-Parrinello MD (CPMD)",
+      "Born-Oppenheimer MD (BOMD)",
+      "Path-integral MD (PIMD)",
+      "QM/MM"
+    ],
+    "basis_or_model": "Plane waves + pseudopotentials",
+    "system_type": "Periodic and isolated",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran",
+    "description": "The classic plane-wave pseudopotential implementation of Car-Parrinello molecular dynamics, now open source under MIT."
+  },
+  {
+    "id": "dft-fe",
+    "name": "DFT-FE",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://sites.google.com/umich.edu/dftfe",
+    "repository": "https://github.com/dftfeDevelopers/dftfe",
+    "license": "LGPL-2.1",
+    "open_source": true,
+    "category": "Finite-element DFT",
+    "primary_methods": [
+      "All-electron and pseudopotential DFT",
+      "Large-scale ab initio calculations"
+    ],
+    "basis_or_model": "Adaptive higher-order finite elements",
+    "system_type": "Periodic and isolated",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "AMD ROCm",
+      "MPI"
+    ],
+    "primary_language": "C++",
+    "description": "Real-space DFT based on adaptive finite elements, demonstrated on systems of tens of thousands of atoms on GPU supercomputers."
+  },
+  {
+    "id": "qmcpack",
+    "name": "QMCPACK",
+    "domains": [
+      "electronic_structure",
+      "monte_carlo"
+    ],
+    "website": "https://qmcpack.org",
+    "repository": "https://github.com/QMCPACK/qmcpack",
+    "license": "UIUC/NCSA Open Source",
+    "open_source": true,
+    "category": "Quantum Monte Carlo",
+    "primary_methods": [
+      "Variational Monte Carlo (VMC)",
+      "Diffusion Monte Carlo (DMC)",
+      "Auxiliary-field QMC"
+    ],
+    "basis_or_model": "Slater-Jastrow with B-spline or Gaussian orbitals",
+    "system_type": "Molecules and periodic solids",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "AMD ROCm",
+      "Intel oneAPI",
+      "MPI"
+    ],
+    "primary_language": "C++",
+    "description": "Exascale-ready quantum Monte Carlo code for highly accurate electronic structure of molecules and solids."
+  },
+  {
+    "id": "casino",
+    "name": "CASINO",
+    "domains": [
+      "electronic_structure",
+      "monte_carlo"
+    ],
+    "website": "https://vallico.net/casinoqmc/",
+    "repository": null,
+    "license": "Free for academic use",
+    "open_source": false,
+    "category": "Quantum Monte Carlo",
+    "primary_methods": [
+      "Variational Monte Carlo (VMC)",
+      "Diffusion Monte Carlo (DMC)"
+    ],
+    "basis_or_model": "Slater-Jastrow / backflow wavefunctions",
+    "system_type": "Molecules and periodic solids",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran",
+    "description": "Long-running quantum Monte Carlo program from Cambridge for high-accuracy correlated energies."
+  },
+  {
+    "id": "triqs",
+    "name": "TRIQS",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://triqs.github.io",
+    "repository": "https://github.com/TRIQS/triqs",
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "DMFT / correlated electrons",
+    "primary_methods": [
+      "Dynamical mean-field theory (DMFT)",
+      "DFT+DMFT",
+      "Continuous-time QMC impurity solvers"
+    ],
+    "basis_or_model": "Wannier / downfolded projectors",
+    "system_type": "Strongly correlated solids",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI"
+    ],
+    "primary_language": "C++ / Python",
+    "description": "Toolbox for Research on Interacting Quantum Systems: a modular framework for DMFT and quantum impurity problems."
+  },
+  {
+    "id": "ams",
+    "name": "AMS (ADF / BAND)",
+    "domains": [
+      "electronic_structure",
+      "molecular_dynamics"
+    ],
+    "website": "https://www.scm.com",
+    "repository": null,
+    "license": "Proprietary (commercial)",
+    "open_source": false,
+    "category": "Slater-orbital DFT",
+    "primary_methods": [
+      "DFT",
+      "Relativistic ZORA",
+      "NMR / EPR spectroscopy",
+      "COSMO-RS",
+      "ReaxFF reactive MD",
+      "DFTB"
+    ],
+    "basis_or_model": "Slater-type orbitals (STO)",
+    "system_type": "Molecular (ADF) and periodic (BAND)",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran / Python",
+    "description": "Amsterdam Modeling Suite: Slater-orbital DFT for molecules and periodic systems plus the reference ReaxFF implementation."
+  },
+  {
+    "id": "crystal",
+    "name": "CRYSTAL",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://www.crystal.unito.it",
+    "repository": null,
+    "license": "Proprietary (commercial / academic)",
+    "open_source": false,
+    "category": "Gaussian-orbital periodic",
+    "primary_methods": [
+      "Hartree-Fock",
+      "DFT",
+      "Hybrid DFT",
+      "Phonons",
+      "Vibrational spectra"
+    ],
+    "basis_or_model": "Gaussian-type orbitals (GTO)",
+    "system_type": "Periodic (0D to 3D)",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI"
+    ],
+    "primary_language": "Fortran",
+    "description": "Program for periodic solids, slabs and polymers using Gaussian basis sets, with efficient hybrid-functional treatment."
+  },
+  {
+    "id": "quantumatk",
+    "name": "QuantumATK",
+    "domains": [
+      "electronic_structure"
+    ],
+    "website": "https://www.synopsys.com/manufacturing/quantumatk.html",
+    "repository": null,
+    "license": "Proprietary (commercial)",
+    "open_source": false,
+    "category": "Device-scale DFT / transport",
+    "primary_methods": [
+      "NEGF quantum transport",
+      "DFT",
+      "Semi-empirical tight binding",
+      "Classical force fields"
+    ],
+    "basis_or_model": "LCAO and plane waves",
+    "system_type": "Nanoscale devices, surfaces and bulk",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Python / C++",
+    "description": "Integrated atomic-scale platform used in nanoelectronics for device-level transport and materials simulation."
+  },
+  {
+    "id": "gromacs",
+    "name": "GROMACS",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://www.gromacs.org",
+    "repository": "https://gitlab.com/gromacs/gromacs",
+    "license": "LGPL-2.1-or-later",
+    "open_source": true,
+    "category": "All-atom MD",
+    "primary_methods": [
+      "All-atom MD",
+      "Coarse-grained MD",
+      "Free-energy calculations",
+      "Enhanced sampling (via PLUMED)"
+    ],
+    "basis_or_model": "AMBER, CHARMM, GROMOS, OPLS-AA, MARTINI",
+    "system_type": "Biomolecules, polymers, soft matter",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "AMD ROCm",
+      "Intel oneAPI (SYCL)",
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "C++",
+    "description": "High-performance MD engine optimized for biomolecular systems, among the fastest CPU and GPU codes available."
+  },
+  {
+    "id": "lammps",
+    "name": "LAMMPS",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://www.lammps.org",
+    "repository": "https://github.com/lammps/lammps",
+    "license": "GPL-2.0",
+    "open_source": true,
+    "category": "General-purpose MD",
+    "primary_methods": [
+      "All-atom MD",
+      "Coarse-grained MD",
+      "Dissipative particle dynamics (DPD)",
+      "Reactive MD (ReaxFF)",
+      "Granular",
+      "ML potential interfaces"
+    ],
+    "basis_or_model": "EAM/MEAM, Tersoff, ReaxFF, CHARMM, DREIDING, ML potentials",
+    "system_type": "Materials, soft matter, biomolecules",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "Kokkos (CUDA, HIP, SYCL, OpenMP)",
+      "GPU package (OpenCL/CUDA)",
+      "MPI"
+    ],
+    "primary_language": "C++",
+    "description": "Massively parallel classical MD from Sandia with an enormous library of potentials and integration with most ML force fields."
+  },
+  {
+    "id": "openmm",
+    "name": "OpenMM",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://openmm.org",
+    "repository": "https://github.com/openmm/openmm",
+    "license": "MIT / LGPL-3.0",
+    "open_source": true,
+    "category": "All-atom MD",
+    "primary_methods": [
+      "All-atom MD",
+      "Implicit-solvent MD",
+      "Custom forces",
+      "ML potential MD (OpenMM-ML)"
+    ],
+    "basis_or_model": "AMBER, CHARMM, AMOEBA, OpenFF",
+    "system_type": "Biomolecules",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "OpenCL",
+      "Apple Metal",
+      "CPU"
+    ],
+    "primary_language": "C++ / Python",
+    "description": "Extensible MD toolkit with a Python API and custom-force machinery, the backend for many biomolecular workflows."
+  },
+  {
+    "id": "namd",
+    "name": "NAMD",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://www.ks.uiuc.edu/Research/namd/",
+    "repository": "https://gitlab.com/tcbgUIUC/namd",
+    "license": "Free for non-commercial use",
+    "open_source": false,
+    "category": "All-atom MD",
+    "primary_methods": [
+      "All-atom MD",
+      "Coarse-grained MD",
+      "Free-energy perturbation",
+      "QM/MM"
+    ],
+    "basis_or_model": "CHARMM, AMBER, GROMOS, Drude polarizable",
+    "system_type": "Large biomolecular assemblies",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "Charm++",
+      "NVIDIA CUDA",
+      "AMD ROCm"
+    ],
+    "primary_language": "C++",
+    "description": "Parallel MD code designed for high-performance simulation of large biomolecular systems on supercomputers."
+  },
+  {
+    "id": "amber",
+    "name": "Amber / AmberTools",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://ambermd.org",
+    "repository": null,
+    "license": "AmberTools: LGPL / Amber: proprietary academic",
+    "open_source": false,
+    "category": "All-atom MD",
+    "primary_methods": [
+      "All-atom MD",
+      "QM/MM",
+      "Enhanced sampling",
+      "Constant-pH MD",
+      "Free-energy calculations"
+    ],
+    "basis_or_model": "AMBER (ff14SB, ff19SB), GAFF2, GLYCAM, lipid21",
+    "system_type": "Biomolecules",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA (pmemd.cuda)",
+      "MPI"
+    ],
+    "primary_language": "Fortran / C++ / Python",
+    "description": "Suite of biomolecular simulation programs; AmberTools is free and open, while the pmemd engine is licensed separately."
+  },
+  {
+    "id": "charmm",
+    "name": "CHARMM",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://academiccharmm.org",
+    "repository": null,
+    "license": "Free for academic use",
+    "open_source": false,
+    "category": "All-atom MD",
+    "primary_methods": [
+      "All-atom MD",
+      "QM/MM",
+      "Coarse-grained MD",
+      "Free-energy methods"
+    ],
+    "basis_or_model": "CHARMM36m, CGenFF, Drude polarizable",
+    "system_type": "Biomolecules",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "OpenMM plugin",
+      "DOMDEC-GPU",
+      "NVIDIA CUDA"
+    ],
+    "primary_language": "Fortran",
+    "description": "Foundational biomolecular simulation program with an extensive set of analysis and free-energy methods."
+  },
+  {
+    "id": "desmond",
+    "name": "Desmond",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://www.deshawresearch.com/downloads/download_desmond.cgi",
+    "repository": null,
+    "license": "Free for non-commercial academic use",
+    "open_source": false,
+    "category": "All-atom MD",
+    "primary_methods": [
+      "All-atom MD",
+      "Free-energy perturbation (FEP)"
+    ],
+    "basis_or_model": "OPLS4, CHARMM, AMBER",
+    "system_type": "Biomolecules, drug discovery",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA"
+    ],
+    "primary_language": "C++ / Python",
+    "description": "High-speed MD engine developed by D. E. Shaw Research and distributed with Schrödinger's Maestro."
+  },
+  {
+    "id": "genesis",
+    "name": "GENESIS",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://www.r-ccs.riken.jp/labs/cbrt/",
+    "repository": "https://github.com/genesis-release-r-ccs/genesis",
+    "license": "LGPL-3.0",
+    "open_source": true,
+    "category": "All-atom MD",
+    "primary_methods": [
+      "All-atom MD",
+      "Coarse-grained MD",
+      "QM/MM",
+      "Generalized-ensemble sampling"
+    ],
+    "basis_or_model": "CHARMM, AMBER, MARTINI, AICG2+",
+    "system_type": "Biomolecules, cellular-scale systems",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "MPI",
+      "OpenMP (Fugaku-optimized)"
+    ],
+    "primary_language": "Fortran / C++",
+    "description": "Generalized-Ensemble Simulation System from RIKEN, optimized for very large biological systems on Fugaku and GPUs."
+  },
+  {
+    "id": "gromos",
+    "name": "GROMOS",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://www.gromos.net",
+    "repository": null,
+    "license": "Free with registration (Biomos)",
+    "open_source": false,
+    "category": "United-atom MD",
+    "primary_methods": [
+      "All-atom MD",
+      "United-atom MD",
+      "Free-energy calculations"
+    ],
+    "basis_or_model": "GROMOS 54A7, 54A8, 2016H66",
+    "system_type": "Biomolecules",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "OpenMP",
+      "MPI"
+    ],
+    "primary_language": "C++",
+    "description": "Groningen Molecular Simulation package paired with the GROMOS united-atom force fields."
+  },
+  {
+    "id": "acemd",
+    "name": "ACEMD",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://software.acellera.com/acemd/",
+    "repository": null,
+    "license": "Commercial / academic community license",
+    "open_source": false,
+    "category": "All-atom MD",
+    "primary_methods": [
+      "All-atom MD",
+      "Neural network potential MD (NNP/MM)"
+    ],
+    "basis_or_model": "CHARMM, AMBER, TorchANI",
+    "system_type": "Biomolecules",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA (native)"
+    ],
+    "primary_language": "C++ / Python",
+    "description": "GPU-native MD engine from Acellera built on OpenMM, with neural-network potential support."
+  },
+  {
+    "id": "dl-poly",
+    "name": "DL_POLY",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://www.ccp5.ac.uk/DL_POLY",
+    "repository": "https://gitlab.com/ccp5/dl-poly",
+    "license": "LGPL-3.0",
+    "open_source": true,
+    "category": "General-purpose MD",
+    "primary_methods": [
+      "All-atom MD",
+      "Ionic solids",
+      "Materials modeling"
+    ],
+    "basis_or_model": "DL_FIELD, Buckingham, Born-Mayer-Huggins, EAM",
+    "system_type": "Materials, ionic systems",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "OpenMP",
+      "MPI"
+    ],
+    "primary_language": "Fortran",
+    "description": "General-purpose parallel MD package from STFC Daresbury, widely used for ionic and molecular materials."
+  },
+  {
+    "id": "tinker-hp",
+    "name": "Tinker-HP",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://tinker-hp.org",
+    "repository": "https://github.com/TinkerTools/tinker-hp",
+    "license": "Free for academic use (Tinker license); commercial license otherwise",
+    "open_source": false,
+    "category": "Polarizable MD",
+    "primary_methods": [
+      "Polarizable force fields",
+      "All-atom MD",
+      "QM/MM",
+      "Enhanced sampling"
+    ],
+    "basis_or_model": "AMOEBA, HIPPO, AMBER, CHARMM",
+    "system_type": "Biomolecules, polarizable systems",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "Multi-GPU CUDA",
+      "MPI"
+    ],
+    "primary_language": "Fortran / CUDA",
+    "description": "Massively parallel package dedicated to polarizable multipole force fields such as AMOEBA."
+  },
+  {
+    "id": "hoomd-blue",
+    "name": "HOOMD-blue",
+    "domains": [
+      "molecular_dynamics",
+      "monte_carlo"
+    ],
+    "website": "https://glotzerlab.engin.umich.edu/hoomd-blue/",
+    "repository": "https://github.com/glotzerlab/hoomd-blue",
+    "license": "BSD-3-Clause",
+    "open_source": true,
+    "category": "Soft-matter particle simulation",
+    "primary_methods": [
+      "Coarse-grained MD",
+      "Hard-particle Monte Carlo (HPMC)",
+      "Dissipative particle dynamics (DPD)",
+      "Brownian dynamics"
+    ],
+    "basis_or_model": "Lennard-Jones, Yukawa, DPD, anisotropic and rigid-body potentials",
+    "system_type": "Colloids, polymers, nanoparticles",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "AMD ROCm (HIP)",
+      "MPI"
+    ],
+    "primary_language": "C++ / Python",
+    "description": "GPU-first particle simulation engine from the Glotzer lab covering MD and hard-particle MC for soft matter."
+  },
+  {
+    "id": "espresso",
+    "name": "ESPResSo",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://espressomd.org",
+    "repository": "https://github.com/espressomd/espresso",
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "Coarse-grained MD",
+    "primary_methods": [
+      "Coarse-grained MD",
+      "Lattice-Boltzmann hydrodynamics",
+      "Electrokinetics"
+    ],
+    "basis_or_model": "P3M electrostatics, Lennard-Jones, FENE bonds",
+    "system_type": "Soft matter, charged systems",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "MPI"
+    ],
+    "primary_language": "C++ / Python",
+    "description": "Extensible simulation package for coarse-grained soft matter with strong electrostatics and hydrodynamic coupling."
+  },
+  {
+    "id": "espresso-pp",
+    "name": "ESPResSo++",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://espressopp.github.io",
+    "repository": "https://github.com/espressopp/espressopp",
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "Coarse-grained MD",
+    "primary_methods": [
+      "Coarse-grained MD",
+      "Adaptive resolution (AdResS)",
+      "Multiscale simulation"
+    ],
+    "basis_or_model": "Tabulated and coarse-grained polymer potentials",
+    "system_type": "Polymers, soft matter",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI"
+    ],
+    "primary_language": "C++ / Python",
+    "description": "Extensible C++/Python software for multiscale soft-matter simulation, including adaptive resolution schemes."
+  },
+  {
+    "id": "oxdna",
+    "name": "oxDNA",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://dna.physics.ox.ac.uk",
+    "repository": "https://github.com/lorenzo-rovigatti/oxDNA",
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "Coarse-grained nucleic acids",
+    "primary_methods": [
+      "Coarse-grained MD",
+      "Monte Carlo",
+      "DNA/RNA nanotechnology"
+    ],
+    "basis_or_model": "oxDNA1, oxDNA2, oxRNA, ANM",
+    "system_type": "DNA and RNA nanostructures",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA"
+    ],
+    "primary_language": "C++ / CUDA",
+    "description": "Coarse-grained simulation code built around the oxDNA/oxRNA models of nucleic acids."
+  },
+  {
+    "id": "cafemol",
+    "name": "CafeMol",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://www.cafemol.org",
+    "repository": null,
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "Coarse-grained biomolecules",
+    "primary_methods": [
+      "Coarse-grained MD",
+      "Chromatin modeling",
+      "Protein-DNA dynamics"
+    ],
+    "basis_or_model": "AICG2+, Gō-models, 3SPN DNA",
+    "system_type": "Proteins and nucleic acids",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran",
+    "description": "Coarse-grained biomolecular simulator focused on large-scale conformational dynamics of proteins and nucleic acids."
+  },
+  {
+    "id": "deepmd-kit",
+    "name": "DeePMD-kit",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://deepmodeling.com",
+    "repository": "https://github.com/deepmodeling/deepmd-kit",
+    "license": "LGPL-3.0",
+    "open_source": true,
+    "category": "Machine-learned potentials (MLIP)",
+    "primary_methods": [
+      "ML interatomic potential (MLIP) training",
+      "ML potential MD (via LAMMPS, i-PI, ASE)"
+    ],
+    "basis_or_model": "Deep Potential, DPA-1, DPA-2",
+    "system_type": "Materials and molecules",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "AMD ROCm",
+      "PyTorch / TensorFlow"
+    ],
+    "primary_language": "C++ / Python",
+    "description": "Package for training and deploying deep-learning interatomic potentials with plug-ins for LAMMPS and other engines."
+  },
+  {
+    "id": "mace",
+    "name": "MACE",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://mace-docs.readthedocs.io",
+    "repository": "https://github.com/ACEsuit/mace",
+    "license": "MIT",
+    "open_source": true,
+    "category": "Machine-learned potentials (MLIP)",
+    "primary_methods": [
+      "ML interatomic potential (MLIP) training",
+      "Foundation model MD (MACE-MP, MACE-OFF)"
+    ],
+    "basis_or_model": "Higher-order equivariant message passing",
+    "system_type": "Materials and molecules",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "PyTorch CUDA",
+      "LAMMPS plugin"
+    ],
+    "primary_language": "Python / PyTorch",
+    "description": "Fast, accurate equivariant ML potentials using atomic cluster expansion, with pretrained foundation models."
+  },
+  {
+    "id": "nequip",
+    "name": "NequIP / Allegro",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://nequip.readthedocs.io",
+    "repository": "https://github.com/mir-group/nequip",
+    "license": "MIT",
+    "open_source": true,
+    "category": "Machine-learned potentials (MLIP)",
+    "primary_methods": [
+      "ML interatomic potential (MLIP) training",
+      "Strictly local equivariant models (Allegro)"
+    ],
+    "basis_or_model": "E(3)-equivariant neural networks",
+    "system_type": "Materials and molecules",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "PyTorch CUDA",
+      "LAMMPS plugin"
+    ],
+    "primary_language": "Python / PyTorch",
+    "description": "Equivariant neural network potentials from the Kozinsky group delivering high accuracy from small training sets."
+  },
+  {
+    "id": "torchmd",
+    "name": "TorchMD",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://github.com/torchmd/torchmd",
+    "repository": "https://github.com/torchmd/torchmd",
+    "license": "MIT",
+    "open_source": true,
+    "category": "Differentiable MD",
+    "primary_methods": [
+      "End-to-end differentiable MD",
+      "Neural network potential MD"
+    ],
+    "basis_or_model": "TorchMD-NET, classical force fields",
+    "system_type": "Molecules, coarse-grained proteins",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "PyTorch CUDA"
+    ],
+    "primary_language": "Python / PyTorch",
+    "description": "Framework for molecular simulations written entirely in PyTorch, enabling gradient-based force-field learning."
+  },
+  {
+    "id": "torchani",
+    "name": "TorchANI",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://aiqm.github.io/torchani/",
+    "repository": "https://github.com/aiqm/torchani",
+    "license": "MIT",
+    "open_source": true,
+    "category": "Machine-learned potentials (MLIP)",
+    "primary_methods": [
+      "Neural network potential energies and forces",
+      "ASE / OpenMM interfaces"
+    ],
+    "basis_or_model": "ANI-1x, ANI-1ccx, ANI-2x",
+    "system_type": "Organic molecules",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "PyTorch CUDA"
+    ],
+    "primary_language": "Python / PyTorch",
+    "description": "PyTorch implementation of the ANI neural network potentials for organic chemistry."
+  },
+  {
+    "id": "chgnet",
+    "name": "CHGNet",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://chgnet.lbl.gov",
+    "repository": "https://github.com/CederGroupHub/chgnet",
+    "license": "BSD-3-Clause",
+    "open_source": true,
+    "category": "Machine-learned potentials (MLIP)",
+    "primary_methods": [
+      "Universal pretrained potential (MLIP)",
+      "Relaxation and MD via ASE"
+    ],
+    "basis_or_model": "Crystal Hamiltonian graph neural network",
+    "system_type": "Inorganic crystals",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "PyTorch CUDA"
+    ],
+    "primary_language": "Python / PyTorch",
+    "description": "Pretrained universal potential with charge information, trained on Materials Project trajectories."
+  },
+  {
+    "id": "schnetpack",
+    "name": "SchNetPack",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://schnetpack.readthedocs.io",
+    "repository": "https://github.com/atomistic-machine-learning/schnetpack",
+    "license": "MIT",
+    "open_source": true,
+    "category": "Machine-learned potentials (MLIP)",
+    "primary_methods": [
+      "Neural network potential training",
+      "MD driver",
+      "Excited-state models"
+    ],
+    "basis_or_model": "SchNet, PaiNN, SO3net",
+    "system_type": "Molecules and materials",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "PyTorch CUDA"
+    ],
+    "primary_language": "Python / PyTorch",
+    "description": "Deep-learning toolbox for atomistic systems with modular architectures and a built-in MD engine."
+  },
+  {
+    "id": "jax-md",
+    "name": "JAX MD",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://jax-md.readthedocs.io",
+    "repository": "https://github.com/jax-md/jax-md",
+    "license": "Apache-2.0",
+    "open_source": true,
+    "category": "Differentiable MD",
+    "primary_methods": [
+      "Differentiable MD",
+      "Energy minimization",
+      "Neural network potentials"
+    ],
+    "basis_or_model": "Lennard-Jones, Morse, Stillinger-Weber, EAM, NN models",
+    "system_type": "Model systems, materials",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "JAX (GPU, TPU, CPU)"
+    ],
+    "primary_language": "Python / JAX",
+    "description": "Differentiable physics and MD engine written in JAX, useful for optimization and ML research."
+  },
+  {
+    "id": "ase",
+    "name": "ASE",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://wiki.fysik.dtu.dk/ase/",
+    "repository": "https://gitlab.com/ase/ase",
+    "license": "LGPL-2.1",
+    "open_source": true,
+    "category": "Simulation environment",
+    "primary_methods": [
+      "Classical MD",
+      "AIMD driver",
+      "Structure optimization",
+      "Calculator interfaces to most codes"
+    ],
+    "basis_or_model": "EMT, Lennard-Jones, any external calculator",
+    "system_type": "Any (calculator-dependent)",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "Calculator-dependent"
+    ],
+    "primary_language": "Python",
+    "description": "Atomic Simulation Environment: Python tools for building, running and analyzing atomistic simulations across many backends."
+  },
+  {
+    "id": "plumed",
+    "name": "PLUMED",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://www.plumed.org",
+    "repository": "https://github.com/plumed/plumed2",
+    "license": "LGPL-3.0",
+    "open_source": true,
+    "category": "Enhanced sampling",
+    "primary_methods": [
+      "Metadynamics",
+      "Umbrella sampling",
+      "Collective variable analysis",
+      "OPES"
+    ],
+    "basis_or_model": "Plugs into GROMACS, LAMMPS, OpenMM, NAMD, CP2K and more",
+    "system_type": "Any (host-code-dependent)",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI",
+      "OpenMP"
+    ],
+    "primary_language": "C++",
+    "description": "Community-developed library for free-energy calculations and enhanced sampling that plugs into most MD engines."
+  },
+  {
+    "id": "colvars",
+    "name": "Colvars",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://colvars.github.io",
+    "repository": "https://github.com/Colvars/colvars",
+    "license": "LGPL-3.0",
+    "open_source": true,
+    "category": "Enhanced sampling",
+    "primary_methods": [
+      "Collective variables",
+      "Adaptive biasing force",
+      "Metadynamics",
+      "Steered MD"
+    ],
+    "basis_or_model": "Plugs into NAMD, LAMMPS, GROMACS, VMD",
+    "system_type": "Any (host-code-dependent)",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "Host-code threading / MPI"
+    ],
+    "primary_language": "C++",
+    "description": "Collective variables module natively integrated into NAMD, LAMMPS, GROMACS and VMD."
+  },
+  {
+    "id": "i-pi",
+    "name": "i-PI",
+    "domains": [
+      "molecular_dynamics"
+    ],
+    "website": "https://ipi-code.org",
+    "repository": "https://github.com/i-pi/i-pi",
+    "license": "GPL-3.0 / MIT",
+    "open_source": true,
+    "category": "Path-integral MD (PIMD)",
+    "primary_methods": [
+      "Path-integral MD (PIMD)",
+      "Ring polymer MD (RPMD)",
+      "Centroid MD",
+      "Replica exchange"
+    ],
+    "basis_or_model": "Forces from any client code via sockets",
+    "system_type": "Nuclear quantum effects in any system",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "Socket interface to client codes"
+    ],
+    "primary_language": "Python",
+    "description": "Universal force engine: a Python server that drives (path-integral) dynamics using forces from external codes."
+  },
+  {
+    "id": "raspa",
+    "name": "RASPA",
+    "domains": [
+      "monte_carlo"
+    ],
+    "website": "https://iraspa.org/raspa/",
+    "repository": "https://github.com/iRASPA/RASPA2",
+    "license": "MIT",
+    "open_source": true,
+    "category": "GCMC / adsorption",
+    "primary_methods": [
+      "Grand canonical MC (GCMC)",
+      "Configurational-bias MC (CBMC)",
+      "Gibbs ensemble MC (GEMC)",
+      "MD"
+    ],
+    "basis_or_model": "Ensembles: μVT, NPT, NVT, Gibbs",
+    "system_type": "Adsorption and diffusion in MOFs and zeolites",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "OpenMP"
+    ],
+    "primary_language": "C",
+    "description": "Standard reference code for simulating adsorption and diffusion of molecules in nanoporous materials; RASPA3 adds GPU support."
+  },
+  {
+    "id": "gomc",
+    "name": "GOMC",
+    "domains": [
+      "monte_carlo"
+    ],
+    "website": "https://gomc-wsu.org/",
+    "repository": "https://github.com/GOMC-WSU/GOMC",
+    "license": "MIT",
+    "open_source": true,
+    "category": "GPU Monte Carlo",
+    "primary_methods": [
+      "Metropolis MC",
+      "Grand canonical MC (GCMC)",
+      "Gibbs ensemble MC (GEMC)",
+      "Continuous fractional component MC (CFCMC)"
+    ],
+    "basis_or_model": "Ensembles: μVT, Gibbs NPT/NVT, NPT, NVT",
+    "system_type": "Vapor-liquid equilibria, adsorption isotherms",
+    "gpu_support": true,
+    "hardware_acceleration": [
+      "NVIDIA CUDA",
+      "OpenMP"
+    ],
+    "primary_language": "C++ / CUDA",
+    "description": "GPU-optimized open-source Monte Carlo engine for phase equilibria and adsorption in the canonical, grand-canonical and Gibbs ensembles."
+  },
+  {
+    "id": "cassandra",
+    "name": "Cassandra",
+    "domains": [
+      "monte_carlo"
+    ],
+    "website": "https://cassandra-mc.readthedocs.io/",
+    "repository": "https://github.com/MaginnGroup/Cassandra",
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "Atomistic Monte Carlo",
+    "primary_methods": [
+      "Metropolis MC",
+      "Configurational-bias MC (CBMC)",
+      "Gibbs ensemble MC (GEMC)",
+      "Grand canonical MC (GCMC)"
+    ],
+    "basis_or_model": "Ensembles: GEMC, μVT, NPT, NVT",
+    "system_type": "Phase equilibria, ionic liquids, adsorption",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "OpenMP"
+    ],
+    "primary_language": "Fortran",
+    "description": "Open-source atomistic Monte Carlo package from the Maginn group for phase equilibria and thermophysical properties."
+  },
+  {
+    "id": "towhee",
+    "name": "MCCCS Towhee",
+    "domains": [
+      "monte_carlo"
+    ],
+    "website": "https://towhee.sourceforge.net/",
+    "repository": "https://sourceforge.net/projects/towhee/",
+    "license": "GPL-2.0",
+    "open_source": true,
+    "category": "Atomistic Monte Carlo",
+    "primary_methods": [
+      "Metropolis MC",
+      "Configurational-bias MC (CBMC)",
+      "Grand canonical MC (GCMC)",
+      "Gibbs ensemble MC (GEMC)"
+    ],
+    "basis_or_model": "Ensembles: μVT, Gibbs, NPT, NVT",
+    "system_type": "Phase envelopes, polymers, critical points",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI"
+    ],
+    "primary_language": "Fortran",
+    "description": "Pioneering configurational-bias Monte Carlo code with an extensive built-in force-field library."
+  },
+  {
+    "id": "dl-monte",
+    "name": "DL_MONTE",
+    "domains": [
+      "monte_carlo"
+    ],
+    "website": "https://www.ccp5.ac.uk/DL_MONTE",
+    "repository": "https://gitlab.com/dl_monte/user-hub",
+    "license": "BSD-3-Clause",
+    "open_source": true,
+    "category": "General-purpose Monte Carlo",
+    "primary_methods": [
+      "Metropolis MC",
+      "Grand canonical MC (GCMC)",
+      "Semigrand canonical MC",
+      "Lattice-switch MC",
+      "Umbrella sampling"
+    ],
+    "basis_or_model": "Ensembles: μVT, NPT, NVT, Gibbs",
+    "system_type": "Phase transitions, polymorph free energies",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI (replica parallelism)"
+    ],
+    "primary_language": "Fortran",
+    "description": "CCP5's general-purpose Monte Carlo package for molecular and ionic systems, a companion to DL_POLY."
+  },
+  {
+    "id": "zacros",
+    "name": "Zacros",
+    "domains": [
+      "monte_carlo"
+    ],
+    "website": "https://zacros.org/",
+    "repository": null,
+    "license": "Free academic license",
+    "open_source": false,
+    "category": "Lattice kinetic MC",
+    "primary_methods": [
+      "Lattice kinetic Monte Carlo (kMC)",
+      "Graph-theoretical kMC",
+      "Cluster-expansion energetics"
+    ],
+    "basis_or_model": "Stochastic master equation / Gillespie algorithm",
+    "system_type": "Heterogeneous catalysis, surface reactions",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI (Time-Warp)",
+      "OpenMP"
+    ],
+    "primary_language": "Fortran",
+    "description": "Graph-theoretical kinetic Monte Carlo code that captures lateral interactions through cluster expansions."
+  },
+  {
+    "id": "kmos",
+    "name": "kmos / kmcos",
+    "domains": [
+      "monte_carlo"
+    ],
+    "website": "https://kmcos.readthedocs.io",
+    "repository": "https://github.com/kmcos/kmcos",
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "Lattice kinetic MC",
+    "primary_methods": [
+      "Lattice kinetic Monte Carlo (kMC)",
+      "Variable step size method (VSSM / BKL)"
+    ],
+    "basis_or_model": "User-defined lattice models",
+    "system_type": "Surface reaction kinetics, crystal growth",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "Compiled Fortran backend"
+    ],
+    "primary_language": "Python / Fortran",
+    "description": "Framework for building and running fast lattice kinetic Monte Carlo models from Python; kmcos is the maintained successor to kmos."
+  },
+  {
+    "id": "spparks",
+    "name": "SPPARKS",
+    "domains": [
+      "monte_carlo"
+    ],
+    "website": "https://spparks.github.io/",
+    "repository": "https://github.com/spparks/spparks",
+    "license": "GPL-2.0",
+    "open_source": true,
+    "category": "Parallel kinetic MC",
+    "primary_methods": [
+      "On-lattice and off-lattice kinetic MC",
+      "Potts models",
+      "Metropolis MC",
+      "Rejection-free kMC"
+    ],
+    "basis_or_model": "Lattice and Potts models",
+    "system_type": "Microstructure evolution, sintering, grain growth",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI spatial decomposition"
+    ],
+    "primary_language": "C++",
+    "description": "Sandia's parallel Monte Carlo platform for mesoscale microstructure evolution with kMC, rejection kMC and Metropolis modes."
+  },
+  {
+    "id": "eon",
+    "name": "EON",
+    "domains": [
+      "monte_carlo"
+    ],
+    "website": "https://eon.readthedocs.io",
+    "repository": "https://github.com/TheochemUI/eOn",
+    "license": "BSD-3-Clause",
+    "open_source": true,
+    "category": "Adaptive kinetic MC",
+    "primary_methods": [
+      "Adaptive kinetic Monte Carlo (aKMC)",
+      "Off-lattice kMC",
+      "Saddle-point searches (dimer, NEB)"
+    ],
+    "basis_or_model": "Harmonic transition state theory",
+    "system_type": "Long-timescale diffusion, defect annealing",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "Distributed client-server architecture"
+    ],
+    "primary_language": "C++ / Python",
+    "description": "Long-timescale atomic dynamics via adaptive kinetic Monte Carlo, developed in the Henkelman and Jónsson groups."
+  },
+  {
+    "id": "alps",
+    "name": "ALPS",
+    "domains": [
+      "monte_carlo"
+    ],
+    "website": "https://alps.comp-phys.org/",
+    "repository": "https://github.com/ALPSim/ALPS",
+    "license": "MIT",
+    "open_source": true,
+    "category": "Lattice quantum MC",
+    "primary_methods": [
+      "Quantum Monte Carlo (worm, loop, directed loop)",
+      "Classical lattice spin MC"
+    ],
+    "basis_or_model": "Lattice Hamiltonians (Heisenberg, Hubbard, Ising)",
+    "system_type": "Quantum phase transitions, magnetism",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI"
+    ],
+    "primary_language": "C++",
+    "description": "Algorithms and Libraries for Physics Simulations: open-source applications and libraries for quantum and classical lattice models, revived under NSF support with a Python interface."
+  },
+  {
+    "id": "moose-phase-field",
+    "name": "MOOSE (Phase Field module)",
+    "domains": [
+      "phase_field"
+    ],
+    "website": "https://mooseframework.inl.gov/modules/phase_field/",
+    "repository": "https://github.com/idaholab/moose",
+    "license": "LGPL-2.1",
+    "open_source": true,
+    "category": "FEM multiphysics",
+    "primary_methods": [
+      "Cahn-Hilliard",
+      "Allen-Cahn",
+      "Grand-potential model",
+      "Coupled mechanics and heat conduction"
+    ],
+    "basis_or_model": "Finite element method (FEM) with adaptive mesh refinement",
+    "system_type": "Grain growth, precipitation, irradiation effects",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "PETSc / libMesh MPI"
+    ],
+    "primary_language": "C++",
+    "description": "Idaho National Laboratory's massively parallel multiphysics framework, whose phase-field module couples microstructure evolution to mechanics and heat transfer."
+  },
+  {
+    "id": "micress",
+    "name": "MICRESS",
+    "domains": [
+      "phase_field"
+    ],
+    "website": "https://www.micress.de/",
+    "repository": null,
+    "license": "Proprietary (academic / commercial)",
+    "open_source": false,
+    "category": "Multiphase-field solidification",
+    "primary_methods": [
+      "Multi-phase-field model",
+      "CALPHAD-coupled diffusion",
+      "Solidification and solid-state transformations"
+    ],
+    "basis_or_model": "Finite difference method (FDM) on uniform Cartesian grids",
+    "system_type": "Dendritic solidification, alloy heat treatment",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "OpenMP",
+      "MPI"
+    ],
+    "primary_language": "Fortran",
+    "description": "Industry-oriented multiphase-field software from ACCESS e.V. with direct coupling to Thermo-Calc databases."
+  },
+  {
+    "id": "prisms-pf",
+    "name": "PRISMS-PF",
+    "domains": [
+      "phase_field"
+    ],
+    "website": "https://prisms-center.github.io/phaseField/",
+    "repository": "https://github.com/prisms-center/phaseField",
+    "license": "LGPL-2.1",
+    "open_source": true,
+    "category": "FEM phase field",
+    "primary_methods": [
+      "Cahn-Hilliard",
+      "Allen-Cahn",
+      "Structural transformations",
+      "Nucleation"
+    ],
+    "basis_or_model": "Matrix-free finite element method (FEM) on deal.II",
+    "system_type": "Precipitate morphology, corrosion, grain growth",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "deal.II MPI parallelism",
+      "p4est adaptive meshing"
+    ],
+    "primary_language": "C++",
+    "description": "Scalable open-source phase-field framework from the University of Michigan PRISMS Center."
+  },
+  {
+    "id": "openphase",
+    "name": "OpenPhase",
+    "domains": [
+      "phase_field"
+    ],
+    "website": "https://openphase.rub.de/",
+    "repository": "https://github.com/ICAMS/OpenPhase",
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "Multiphase-field library",
+    "primary_methods": [
+      "Multi-phase-field model",
+      "Cahn-Hilliard",
+      "Allen-Cahn",
+      "Coupled fluid flow and elasticity"
+    ],
+    "basis_or_model": "Finite difference method (FDM) with lattice Boltzmann coupling",
+    "system_type": "Solidification, martensite, grain growth",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "OpenMP",
+      "MPI"
+    ],
+    "primary_language": "C++",
+    "description": "Open-source multiphase-field library from ICAMS (Ruhr University Bochum) for microstructure evolution with multiphysics coupling."
+  },
+  {
+    "id": "pace3d",
+    "name": "Pace3D",
+    "domains": [
+      "phase_field"
+    ],
+    "website": "https://www.iam.kit.edu/mms/english/5317.php",
+    "repository": null,
+    "license": "Academic / proprietary (Karlsruhe)",
+    "open_source": false,
+    "category": "Multiphase-field solidification",
+    "primary_methods": [
+      "Multi-phase multi-component phase-field models",
+      "Grand-potential formulation"
+    ],
+    "basis_or_model": "Finite difference method (FDM) on parallel grids",
+    "system_type": "Dendritic and eutectic solidification, sintering",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI"
+    ],
+    "primary_language": "C / C++",
+    "description": "Parallel Algorithms for Crystal Evolution in 3D: a high-performance phase-field package developed in Karlsruhe."
+  },
+  {
+    "id": "fipy",
+    "name": "FiPy",
+    "domains": [
+      "phase_field"
+    ],
+    "website": "https://www.ctcms.nist.gov/fipy/",
+    "repository": "https://github.com/usnistgov/fipy",
+    "license": "NIST public domain",
+    "open_source": true,
+    "category": "Finite-volume PDE solver",
+    "primary_methods": [
+      "Cahn-Hilliard",
+      "Allen-Cahn",
+      "Level-set",
+      "General PDEs"
+    ],
+    "basis_or_model": "Finite volume method (FVM)",
+    "system_type": "Electrodeposition, spinodal decomposition, teaching",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "NumPy / SciPy",
+      "PETSc or Trilinos MPI solvers"
+    ],
+    "primary_language": "Python",
+    "description": "Object-oriented finite-volume PDE solver from NIST, widely used to prototype phase-field models in Python."
+  },
+  {
+    "id": "mmsp",
+    "name": "MMSP",
+    "domains": [
+      "phase_field"
+    ],
+    "website": "https://github.com/mesoscale/mmsp",
+    "repository": "https://github.com/mesoscale/mmsp",
+    "license": "GPL-3.0",
+    "open_source": true,
+    "category": "Grid-based phase field",
+    "primary_methods": [
+      "Cahn-Hilliard",
+      "Allen-Cahn",
+      "Sparse phase field",
+      "Monte Carlo grain growth"
+    ],
+    "basis_or_model": "Finite difference method (FDM) on uniform grids",
+    "system_type": "Grain growth, coarsening, precipitation",
+    "gpu_support": false,
+    "hardware_acceleration": [
+      "MPI"
+    ],
+    "primary_language": "C++",
+    "description": "Mesoscale Microstructure Simulation Project: a minimalist C++ library for grid-based phase-field and Potts simulations."
+  }
+]

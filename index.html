@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Computational Chemistry &amp; Materials Modeling Software Directory</title>
+<meta name="description" content="A curated, searchable directory of software for electronic structure, molecular dynamics, Monte Carlo and phase-field simulation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f2f4f7;
+  --surface: #ffffff;
+  --ink: #16202b;
+  --ink-2: #4b5966;
+  --ink-3: #7c8894;
+  --line: #d5dbe3;
+  --line-soft: #e6eaef;
+  --focus: #1d5fd6;
+  --es: #4f46b8;  --es-soft: #ebe9f8;
+  --md: #0f7c86;  --md-soft: #e3f2f3;
+  --mc: #a8671b;  --mc-soft: #f7ede0;
+  --pf: #a63a6b;  --pf-soft: #f7e6ee;
+  --sans: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121a22; --surface: #182230; --ink: #e9edf2; --ink-2: #b4bec8; --ink-3: #7f8b97;
+    --line: #2f3c4a; --line-soft: #243040; --focus: #7fb0ff;
+    --es: #a39cf0; --es-soft: #262a48;
+    --md: #5fc9d2; --md-soft: #163a3f;
+    --mc: #e2a457; --mc-soft: #3d2d17;
+    --pf: #e589b3; --pf-soft: #40203a;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121a22; --surface: #182230; --ink: #e9edf2; --ink-2: #b4bec8; --ink-3: #7f8b97;
+  --line: #2f3c4a; --line-soft: #243040; --focus: #7fb0ff;
+  --es: #a39cf0; --es-soft: #262a48; --md: #5fc9d2; --md-soft: #163a3f;
+  --mc: #e2a457; --mc-soft: #3d2d17; --pf: #e589b3; --pf-soft: #40203a;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--sans); font-size: 15px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- header ---------- */
+.masthead { padding: 44px 0 28px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: flex-end; justify-content: space-between; }
+.masthead h1 {
+  margin: 0; font-size: clamp(28px, 4vw, 40px); font-weight: 600; line-height: 1.1;
+  letter-spacing: -0.02em; max-width: 14em;
+}
+.masthead p { margin: 12px 0 0; color: var(--ink-2); max-width: 44em; }
+.contribute {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px;
+  border: 1px solid var(--ink); border-radius: 4px; text-decoration: none; font-weight: 500; white-space: nowrap;
+}
+.contribute:hover { background: var(--ink); color: var(--paper); }
+.contribute svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* ---------- length-scale selector (the hero) ---------- */
+.scale { margin: 12px 0 0; }
+.scale-track {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+}
+.seg {
+  position: relative; text-align: left; padding: 14px 14px 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 3px;
+  border-top: 4px solid var(--seg-color);
+  transition: background .15s;
+}
+.seg:hover { background: var(--seg-soft); }
+.seg[aria-pressed="true"] { background: var(--seg-soft); border-color: var(--seg-color); }
+.seg .name { display: block; font-weight: 600; font-size: 15px; line-height: 1.25; }
+.seg .count { display: block; margin-top: 3px; font-size: 13px; color: var(--ink-2); }
+.seg .count b { font-weight: 500; color: var(--seg-color); }
+.seg[data-domain="electronic_structure"] { --seg-color: var(--es); --seg-soft: var(--es-soft); }
+.seg[data-domain="molecular_dynamics"]   { --seg-color: var(--md); --seg-soft: var(--md-soft); }
+.seg[data-domain="monte_carlo"]          { --seg-color: var(--mc); --seg-soft: var(--mc-soft); }
+.seg[data-domain="phase_field"]          { --seg-color: var(--pf); --seg-soft: var(--pf-soft); }
+.axis {
+  position: relative; margin: 10px 0 0; height: 30px;
+  border-top: 1px solid var(--ink-3);
+}
+.axis span {
+  position: absolute; top: 0; transform: translateX(-50%); padding-top: 6px;
+  font-size: 12px; color: var(--ink-3); white-space: nowrap;
+}
+.axis span::before { content: ""; position: absolute; left: 50%; top: -1px; width: 1px; height: 6px; background: var(--ink-3); }
+.axis .first { transform: none; }  .axis .first::before { left: 0; }
+.axis .last  { transform: translateX(-100%); } .axis .last::before { left: 100%; }
+.scale-foot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; font-size: 13px; color: var(--ink-2); flex-wrap: wrap; gap: 6px 16px; }
+.linkbtn { text-decoration: underline; text-underline-offset: 3px; color: var(--ink); }
+.linkbtn[hidden] { display: none; }
+
+/* ---------- toolbar ---------- */
+.toolbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  margin: 28px -24px 0; padding: 12px 24px;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center;
+}
+.search { position: relative; flex: 1 1 260px; min-width: 200px; }
+.search input {
+  width: 100%; padding: 9px 34px 9px 12px; font: inherit; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
+}
+.search input::placeholder { color: var(--ink-3); }
+.search kbd {
+  position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+  font: 11px var(--mono); color: var(--ink-3); border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; pointer-events: none;
+}
+.search input:not(:placeholder-shown) + kbd { display: none; }
+.group { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.choices { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--surface); }
+.choices button { padding: 6px 11px; font-size: 14px; color: var(--ink-2); border-right: 1px solid var(--line); white-space: nowrap; }
+.choices button:last-child { border-right: 0; }
+.choices button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.check { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; color: var(--ink-2); cursor: pointer; }
+.check input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); }
+.status { margin: 18px 0 8px; font-size: 14px; color: var(--ink-2); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+.status b { font-weight: 500; color: var(--ink); }
+
+/* ---------- list ---------- */
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.row {
+  display: grid; grid-template-columns: 250px 1fr; gap: 6px 28px;
+  padding: 18px 0 18px 16px; border-bottom: 1px solid var(--line-soft);
+  border-left: 3px solid var(--dom-color);
+}
+.row[data-primary="electronic_structure"] { --dom-color: var(--es); --dom-soft: var(--es-soft); }
+.row[data-primary="molecular_dynamics"]   { --dom-color: var(--md); --dom-soft: var(--md-soft); }
+.row[data-primary="monte_carlo"]          { --dom-color: var(--mc); --dom-soft: var(--mc-soft); }
+.row[data-primary="phase_field"]          { --dom-color: var(--pf); --dom-soft: var(--pf-soft); }
+.row h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+.row h2 a { text-decoration: none; }
+.row h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.row .cat { margin: 3px 0 0; font-size: 13px; color: var(--dom-color); font-weight: 500; }
+.row .links { margin: 10px 0 0; font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.row .links a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.row .links a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.row .desc { margin: 0; max-width: 62em; }
+.facts { margin: 10px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; font-size: 13.5px; }
+.facts dt { color: var(--ink-3); margin: 0; }
+.facts dd { margin: 0; color: var(--ink-2); }
+.facts .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.chip { padding: 1px 7px; border-radius: 3px; font-size: 12.5px; background: var(--dom-soft); color: var(--ink); }
+.tags { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: 12.5px; }
+.tag { padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink-2); }
+.tag.open { border-color: transparent; background: var(--md-soft); color: var(--md); }
+.tag.free { border-color: transparent; background: var(--mc-soft); color: var(--mc); }
+.tag.gpu  { border-color: transparent; background: var(--es-soft); color: var(--es); }
+mark { background: transparent; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--dom-color); text-underline-offset: 2px; }
+
+/* ---------- empty / error ---------- */
+.notice { padding: 40px 0 52px; max-width: 46em; }
+.notice h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+.notice p { margin: 0 0 12px; color: var(--ink-2); }
+.notice code, .schema code { font: 13px var(--mono); }
+.notice pre { margin: 0; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow-x: auto; font: 13px/1.5 var(--mono); }
+
+/* ---------- footer / contribute ---------- */
+.schema { margin: 56px 0 0; padding: 28px 0 40px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; }
+.schema h2 { margin: 0 0 10px; font-size: 20px; font-weight: 600; }
+.schema p { margin: 0 0 12px; color: var(--ink-2); }
+.schema ol { margin: 0; padding-left: 20px; color: var(--ink-2); }
+.schema li { margin-bottom: 6px; }
+.schema pre { margin: 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow-x: auto; font: 12.5px/1.55 var(--mono); }
+.colophon { padding: 0 0 40px; font-size: 13px; color: var(--ink-3); }
+
+@media (max-width: 760px) {
+  .wrap { padding: 0 16px; }
+  .masthead { padding-top: 28px; }
+  .scale-track { grid-template-columns: 1fr 1fr; }
+  .axis { display: none; }
+  .toolbar { margin: 24px -16px 0; padding: 10px 16px; }
+  .row { grid-template-columns: 1fr; gap: 10px; padding-left: 12px; }
+  .row .links { margin-top: 6px; }
+  .facts { grid-template-columns: 1fr; gap: 2px; }
+  .facts dt { margin-top: 6px; }
+  .schema { grid-template-columns: 1fr; }
+  .group { max-width: 100%; overflow-x: auto; }
+  .choices button { padding: 6px 9px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div>
+      <h1>Computational Chemistry &amp; Materials Modeling Software Directory</h1>
+      <p>A curated, searchable index of simulation codes for materials science and chemical engineering, from electrons to microstructure. Maintained on GitHub; corrections and additions welcome.</p>
+    </div>
+    <a class="contribute" id="contribute-link" href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      Contribute on GitHub
+    </a>
+  </header>
+
+  <section class="scale" aria-label="Choose a modeling domain">
+    <div class="scale-track" id="scale-track">
+      <button class="seg" data-domain="electronic_structure" aria-pressed="false">
+        <span class="name">Electronic structure</span>
+        <span class="count"><b data-count>–</b> packages</span>
+      </button>
+      <button class="seg" data-domain="molecular_dynamics" aria-pressed="false">
+        <span class="name">Molecular dynamics</span>
+        <span class="count"><b data-count>–</b> packages</span>
+      </button>
+      <button class="seg" data-domain="monte_carlo" aria-pressed="false">
+        <span class="name">Monte Carlo &amp; kinetics</span>
+        <span class="count"><b data-count>–</b> packages</span>
+      </button>
+      <button class="seg" data-domain="phase_field" aria-pressed="false">
+        <span class="name">Phase field &amp; mesoscale</span>
+        <span class="count"><b data-count>–</b> packages</span>
+      </button>
+    </div>
+    <div class="axis" aria-hidden="true">
+      <span class="first" style="left:0">10⁻¹⁰ m · electrons</span>
+      <span style="left:25%">10⁻⁹ m · atoms</span>
+      <span style="left:50%">10⁻⁸ m · ensembles, events</span>
+      <span style="left:75%">10⁻⁶ m · interfaces</span>
+      <span class="last" style="left:100%">10⁻³ m · microstructure</span>
+    </div>
+    <div class="scale-foot">
+      <span>Pick a domain to narrow the list, or search across all of them. Codes that span domains appear in each.</span>
+      <button class="linkbtn" id="show-all" hidden>Show all domains</button>
+    </div>
+  </section>
+
+  <div class="toolbar" role="search">
+    <div class="search">
+      <input id="q" type="search" placeholder="Search by name, method, basis set, force field, language…" autocomplete="off" aria-label="Search packages">
+      <kbd>/</kbd>
+    </div>
+    <div class="group">
+      <span>License</span>
+      <div class="choices" id="license-choices">
+        <button data-license="all" aria-pressed="true">Any</button>
+        <button data-license="open" aria-pressed="false">Open source</button>
+        <button data-license="free" aria-pressed="false">Free for academics</button>
+        <button data-license="commercial" aria-pressed="false">Commercial</button>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" id="gpu"> GPU-accelerated only</label>
+  </div>
+
+  <div class="status" id="status" aria-live="polite"></div>
+  <ul class="list" id="list"></ul>
+  <div id="notice"></div>
+
+  <footer>
+    <section class="schema" id="contribute">
+      <div>
+        <h2>Add or correct a package</h2>
+        <p>The whole directory is one file, <code>software_master.json</code>. Each package is one object; the page reads it at load time, so a merged pull request is live on the next deploy.</p>
+        <ol>
+          <li>Fork the repository and open <code>software_master.json</code>.</li>
+          <li>Add an object using the schema on the right, or edit the entry you want to fix. Keep <code>id</code> unique and lowercase.</li>
+          <li>Set <code>domains</code> to every pillar the code belongs to (a plane-wave DFT code with ab initio MD is both <code>electronic_structure</code> and <code>molecular_dynamics</code>).</li>
+          <li>Check that <code>website</code> and <code>repository</code> resolve, then open a pull request with a one-line summary.</li>
+        </ol>
+      </div>
+      <pre>{
+  "id": "package-slug",
+  "name": "Package Name",
+  "domains": ["electronic_structure"],
+  "website": "https://example.org",
+  "repository": "https://github.com/org/repo",
+  "license": "GPL-3.0",
+  "open_source": true,
+  "category": "Plane-wave DFT",
+  "primary_methods": ["DFT", "GW"],
+  "basis_or_model": "Plane waves + PAW",
+  "system_type": "Periodic (3D, 2D, 1D)",
+  "gpu_support": true,
+  "hardware_acceleration": ["NVIDIA CUDA", "MPI"],
+  "primary_language": "Fortran",
+  "description": "One or two sentences on what it does."
+}</pre>
+    </section>
+    <p class="colophon">Code and page under the MIT License. Package metadata is compiled from each project's public documentation and belongs to its authors; report mistakes through a pull request or issue.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var DOMAIN_LABEL = {
+    electronic_structure: 'Electronic structure',
+    molecular_dynamics: 'Molecular dynamics',
+    monte_carlo: 'Monte Carlo & kinetics',
+    phase_field: 'Phase field & mesoscale'
+  };
+  var DATA_FILE = 'software_master.json';
+
+  var state = { domain: 'all', q: '', license: 'all', gpu: false };
+  var all = [];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var listEl = $('list'), statusEl = $('status'), noticeEl = $('notice');
+  var qEl = $('q'), gpuEl = $('gpu'), showAllBtn = $('show-all');
+  var segs = Array.prototype.slice.call(document.querySelectorAll('.seg'));
+  var licenseBtns = Array.prototype.slice.call(document.querySelectorAll('#license-choices button'));
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---- license classification: open / free / commercial ---- */
+  function licenseClass(p) {
+    if (p.open_source) return 'open';
+    if (/free|academic|registration|non-commercial/i.test(p.license || '')) return 'free';
+    return 'commercial';
+  }
+
+  /* ---- search index: one lowercase haystack per package ---- */
+  function haystack(p) {
+    return [p.name, p.category, p.description, p.license, p.primary_language, p.basis_or_model, p.system_type]
+      .concat(p.primary_methods || [], p.hardware_acceleration || [],
+              (p.domains || []).map(function (d) { return DOMAIN_LABEL[d]; }))
+      .join(' \u0001 ').toLowerCase();
+  }
+
+  function matches(p) {
+    if (state.domain !== 'all' && (p.domains || []).indexOf(state.domain) < 0) return false;
+    if (state.license !== 'all' && licenseClass(p) !== state.license) return false;
+    if (state.gpu && !p.gpu_support) return false;
+    if (state.q) {
+      var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      for (var i = 0; i < terms.length; i++) if (p._hay.indexOf(terms[i]) < 0) return false;
+    }
+    return true;
+  }
+
+  function highlight(text) {
+    var s = esc(text);
+    if (!state.q) return s;
+    var terms = state.q.trim().split(/\s+/).filter(function (t) { return t.length > 1; });
+    if (!terms.length) return s;
+    var re = new RegExp('(' + terms.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'ig');
+    return s.replace(re, '<mark>$1</mark>');
+  }
+
+  function primaryDomain(p) {
+    var ds = p.domains || [];
+    return (state.domain !== 'all' && ds.indexOf(state.domain) >= 0) ? state.domain : ds[0];
+  }
+
+  function chips(arr) {
+    return (arr || []).map(function (m) { return '<span class="chip">' + highlight(m) + '</span>'; }).join('');
+  }
+
+  function renderRow(p) {
+    var lc = licenseClass(p);
+    var licTag = lc === 'open' ? '<span class="tag open">Open source · ' + esc(p.license) + '</span>'
+               : lc === 'free' ? '<span class="tag free">' + esc(p.license) + '</span>'
+               : '<span class="tag">' + esc(p.license) + '</span>';
+    var extraDomains = (p.domains || []).filter(function (d) { return d !== primaryDomain(p); })
+      .map(function (d) { return '<span class="tag">Also: ' + esc(DOMAIN_LABEL[d]) + '</span>'; }).join('');
+    var links = '<a href="' + esc(p.website) + '" target="_blank" rel="noopener">Website</a>';
+    if (p.repository) links += '<a href="' + esc(p.repository) + '" target="_blank" rel="noopener">Source</a>';
+
+    return '<li class="row" data-primary="' + esc(primaryDomain(p)) + '" id="' + esc(p.id) + '">' +
+      '<div>' +
+        '<h2><a href="' + esc(p.website) + '" target="_blank" rel="noopener">' + highlight(p.name) + '</a></h2>' +
+        '<p class="cat">' + highlight(p.category) + '</p>' +
+        '<div class="links">' + links + '</div>' +
+      '</div>' +
+      '<div>' +
+        '<p class="desc">' + highlight(p.description) + '</p>' +
+        '<dl class="facts">' +
+          '<dt>Methods</dt><dd class="chips">' + chips(p.primary_methods) + '</dd>' +
+          '<dt>Model</dt><dd>' + highlight(p.basis_or_model) + '</dd>' +
+          '<dt>Systems</dt><dd>' + highlight(p.system_type) + '</dd>' +
+          '<dt>Hardware</dt><dd>' + highlight((p.hardware_acceleration || []).join(', ')) + '</dd>' +
+        '</dl>' +
+        '<div class="tags">' + licTag +
+          (p.gpu_support ? '<span class="tag gpu">GPU</span>' : '') +
+          '<span class="tag">' + highlight(p.primary_language) + '</span>' + extraDomains +
+        '</div>' +
+      '</div>' +
+    '</li>';
+  }
+
+  function render() {
+    var shown = all.filter(matches);
+    listEl.innerHTML = shown.map(renderRow).join('');
+
+    var scope = state.domain === 'all' ? 'all domains' : DOMAIN_LABEL[state.domain];
+    var filters = [];
+    if (state.q) filters.push('matching “' + esc(state.q) + '”');
+    if (state.license !== 'all') filters.push({ open: 'open source', free: 'free for academics', commercial: 'commercial' }[state.license]);
+    if (state.gpu) filters.push('GPU-accelerated');
+    statusEl.innerHTML = '<span><b>' + shown.length + '</b> of ' + all.length + ' packages in ' + esc(scope) +
+      (filters.length ? ', ' + filters.join(', ') : '') + '</span>' +
+      (filters.length || state.domain !== 'all' ? '<button class="linkbtn" id="reset">Clear filters</button>' : '');
+
+    noticeEl.innerHTML = shown.length ? '' :
+      '<div class="notice"><h2>No packages match</h2>' +
+      '<p>Try a broader term such as a method (<code>GW</code>, <code>CBMC</code>), a force field (<code>MARTINI</code>), or a language. Search looks across names, methods, models, hardware and descriptions.</p>' +
+      '<p>If a package you rely on is missing, <a href="#contribute">add it with a pull request</a>.</p></div>';
+
+    var reset = $('reset');
+    if (reset) reset.addEventListener('click', function () {
+      state = { domain: 'all', q: '', license: 'all', gpu: false };
+      syncControls(); render(); writeUrl();
+    });
+  }
+
+  function syncControls() {
+    segs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.domain === state.domain)); });
+    showAllBtn.hidden = state.domain === 'all';
+    licenseBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.license === state.license)); });
+    qEl.value = state.q;
+    gpuEl.checked = state.gpu;
+  }
+
+  /* ---- URL sync so filtered views can be bookmarked and shared ---- */
+  function writeUrl() {
+    var p = new URLSearchParams();
+    if (state.domain !== 'all') p.set('domain', state.domain);
+    if (state.q) p.set('q', state.q);
+    if (state.license !== 'all') p.set('license', state.license);
+    if (state.gpu) p.set('gpu', '1');
+    var qs = p.toString();
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  }
+  function readUrl() {
+    var p = new URLSearchParams(location.search);
+    if (DOMAIN_LABEL[p.get('domain')]) state.domain = p.get('domain');
+    if (p.get('q')) state.q = p.get('q');
+    if (['open', 'free', 'commercial'].indexOf(p.get('license')) >= 0) state.license = p.get('license');
+    state.gpu = p.get('gpu') === '1';
+  }
+
+  function updateCounts() {
+    segs.forEach(function (b) {
+      var n = all.filter(function (p) { return (p.domains || []).indexOf(b.dataset.domain) >= 0; }).length;
+      b.querySelector('[data-count]').textContent = n;
+    });
+  }
+
+  function bind() {
+    segs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.domain = state.domain === b.dataset.domain ? 'all' : b.dataset.domain;
+        syncControls(); render(); writeUrl();
+      });
+    });
+    showAllBtn.addEventListener('click', function () { state.domain = 'all'; syncControls(); render(); writeUrl(); });
+    licenseBtns.forEach(function (b) {
+      b.addEventListener('click', function () { state.license = b.dataset.license; syncControls(); render(); writeUrl(); });
+    });
+    gpuEl.addEventListener('change', function () { state.gpu = gpuEl.checked; render(); writeUrl(); });
+    var t;
+    qEl.addEventListener('input', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { state.q = qEl.value.trim(); render(); writeUrl(); }, 120);
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === '/' && document.activeElement !== qEl && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+        ev.preventDefault(); qEl.focus();
+      }
+      if (ev.key === 'Escape' && document.activeElement === qEl) { qEl.value = ''; state.q = ''; render(); writeUrl(); }
+    });
+  }
+
+  function showLoadError(err) {
+    var fileProtocol = location.protocol === 'file:';
+    noticeEl.innerHTML = '<div class="notice"><h2>Could not load <code>' + DATA_FILE + '</code></h2>' +
+      (fileProtocol
+        ? '<p>Browsers block reading local files when a page is opened directly. Serve the folder over HTTP instead, then open <code>http://localhost:8000</code>:</p><pre>python3 -m http.server 8000</pre>'
+        : '<p>Make sure <code>' + DATA_FILE + '</code> sits next to <code>index.html</code> in the repository root and is valid JSON.</p>') +
+      '<p><code>' + esc(err && err.message ? err.message : err) + '</code></p></div>';
+    statusEl.textContent = '';
+  }
+
+  function init() {
+    // Point the contribute link at the hosting repository when served from GitHub Pages.
+    var m = location.hostname.match(/^([^.]+)\.github\.io$/);
+    if (m) {
+      var repo = location.pathname.split('/').filter(Boolean)[0];
+      $('contribute-link').href = 'https://github.com/' + m[1] + (repo ? '/' + repo : '');
+    }
+    fetch(DATA_FILE, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        if (!Array.isArray(data)) throw new Error('Expected a JSON array of packages');
+        all = data.map(function (p) { p._hay = haystack(p); return p; })
+                  .sort(function (a, b) { return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }); });
+        updateCounts(); readUrl(); syncControls(); bind(); render();
+      })
+      .catch(showLoadError);
+  }
+  init();
+})();
+</script>
+</body>
+</html>
