@@ -2398,5 +2398,28 @@
     ],
     "primary_language": "C++",
     "description": "Mesoscale Microstructure Simulation Project: a minimalist C++ library for grid-based phase-field and Potts simulations."
+  },
+  {
+    "id": "matterseek",
+    "name": "MatterSeek",
+    "domains": [
+      "electronic_structure",
+      "phase_field"
+    ],
+    "website": "https://www.yuyaomatterseek.net/",
+    "repository": null,
+    "license": "Proprietary",
+    "open_source": false,
+    "category": "Materials design and simulation verification",
+    "primary_methods": [
+      "Forward prediction",
+      "Inverse design"
+    ],
+    "basis_or_model": "Non-language physics foundation model",
+    "system_type": "New materials",
+    "gpu_support": null,
+    "hardware_acceleration": [],
+    "primary_language": null,
+    "description": "MatterSeek is a non-language physics foundation model developed entirely in-house. For high-value candidates, the platform can call on DFT, phase-field and finite-element simulation tools as needed to verify results in detail, raising confidence in a prediction while keeping compute consumption under control."
   }
 ]
